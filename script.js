@@ -47,18 +47,41 @@ function bookWhatsApp(){
 window.open("https://wa.me/27681915286?text=Hello%20I%20need%20appliance%20repair")
 }
 
-document.getElementById("bookingForm").addEventListener("submit",function(e){
-e.preventDefault()
+// CONTACT FORM: validate details, open a pre-filled WhatsApp enquiry,
+ // then show the on-site confirmation page.
+const bookingForm = document.getElementById("bookingForm");
 
-let name=document.getElementById("name").value
-let phone=document.getElementById("phone").value
-let area=document.getElementById("area").value
-let problem=document.getElementById("problem").value
+if (bookingForm) {
+  bookingForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-let msg=`Hello I need appliance repair.%0AName: ${name}%0APhone: ${phone}%0AProblem: ${problem}`
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const area = document.getElementById("area").value.trim();
+    const problem = document.getElementById("problem").value.trim();
 
-window.open(`https://wa.me/27681915286?text=${msg}`,"_blank")
-})
+    if (!name || !phone || !area) {
+      bookingForm.reportValidity();
+      return;
+    }
+
+    const message = [
+      "Hello, I need appliance repair.",
+      "Name: " + name,
+      "Phone: " + phone,
+      "Area: " + area,
+      "Problem: " + (problem || "Not specified")
+    ].join("\\n");
+
+    const whatsappUrl = "https://wa.me/27681915286?text=" + encodeURIComponent(message);
+
+    // Open WhatsApp directly from the user's submit action (avoids popup blocking).
+    window.open(whatsappUrl, "_blank", "noopener");
+
+    // This page view can be used as the Google Ads thank-you URL conversion.
+    window.location.assign("thank-you.html");
+  });
+}
 
 let observer=new IntersectionObserver(entries=>{
 entries.forEach(entry=>{

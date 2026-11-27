@@ -14,14 +14,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gen Jayden Appliance Repairs</title>
 
-<!-- Google tag (gtag.js) -->
+<!-- Google tag: GA4 + Google Ads -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C7B11668BW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-C7B11668BW');
+  gtag('config', 'AW-18580250537');
 </script>
 <script data-goatcounter="https://genappliancerepairs.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -29,14 +29,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="icon" href="images/logo.png">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18580250537"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-18580250537');
-</script>
 </head>
 
 <body>
@@ -144,11 +136,12 @@ We respond quickly and provide honest technical advice.
 
 </div>
 
-<form id="bookingForm">
-<input type="text" id="name" placeholder="Your Name" required>
-<input type="text" id="phone" placeholder="Phone Number" required>
-<input type="text" id="area" placeholder="Your Area / Location (e.g. Midrand)" required>
-<textarea id="problem" placeholder="Describe Appliance Problem"
+<form id="bookingForm" novalidate>
+<p class="contact-message">Complete the form and continue to WhatsApp to send your repair request.</p>
+<input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name" required>
+<input type="tel" id="phone" name="phone" placeholder="Phone Number" autocomplete="tel" required>
+<input type="text" id="area" name="area" placeholder="Your Area / Location (e.g. Midrand)" autocomplete="address-level2" required>
+<textarea id="problem" name="problem" placeholder="Describe Appliance Problem"
 style="height:170px;resize:vertical;"></textarea>
 <button type="submit">Send Request</button>
 </form>

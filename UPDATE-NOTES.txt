@@ -10,3 +10,9 @@ Updates:
 - Kept the existing brand assets, pages, contact number and social links.
 
 Please confirm the exact service areas and service list with the business before publishing any location-specific claims.
+
+- Added thank-you.html as the post-form confirmation page.
+- Updated the contact form handler to validate required fields, open a pre-filled WhatsApp enquiry, then redirect the website tab to thank-you.html.
+- Consolidated the Google tag setup on contact.html and added the GA4 + Google Ads tag to thank-you.html.
+- Google Ads conversion setup still needs to be completed in the Google Ads account using a page-load URL rule for URLs containing thank-you.html.
+IMPORTANT: The website can confirm that the form details were prepared and WhatsApp was opened; it cannot confirm that the visitor pressed Send in WhatsApp. Treat this conversion as a submitted website form / WhatsApp handoff, not proof that a WhatsApp message was delivered.
